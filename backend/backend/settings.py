@@ -20,11 +20,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-n6!@io92&+fr&b^cz0)h3czmvzgrvlkq)3y@)!)3yb@nvh%=y2')
-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+
+# SECURITY WARNING: keep the secret key used in production secret!
+# En desarrollo, usar una clave por defecto solo si DEBUG=True
+SECRET_KEY = os.environ.get('SECRET_KEY') or (
+    'django-insecure-n6!@io92&+fr&b^cz0)h3czmvzgrvlkq)3y@)!)3yb@nvh%=y2' if DEBUG else None
+)
+if not SECRET_KEY:
+    raise ValueError("SECRET_KEY debe estar configurado en producción")
 
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
@@ -187,8 +192,9 @@ AUTHENTICATION_BACKENDS = (
 )
 
 
-SOCIAL_AUTH_MICROSOFT_KEY = '3e768b49-282f-4b6c-a6fd-423f1ff75356'  # ID de la aplicación de Azure
-SOCIAL_AUTH_MICROSOFT_SECRET = '9d123e92-1d2a-48e8-9dea-75df0e76524e'  # Secreto de la aplicación
+# Microsoft Azure OAuth credentials - usar variables de entorno
+SOCIAL_AUTH_MICROSOFT_KEY = os.environ.get('SOCIAL_AUTH_MICROSOFT_KEY', '')
+SOCIAL_AUTH_MICROSOFT_SECRET = os.environ.get('SOCIAL_AUTH_MICROSOFT_SECRET', '')
 SOCIAL_AUTH_MICROSOFT_SCOPE = ['User.Read']  # Permisos solicitados
 SOCIAL_AUTH_MICROSOFT_EXTRA_DATA = ['first_name', 'last_name', 'email']  # ampos adcionales a guardar
 SOCIAL_AUTH_LOGIN_REDIRECT_URL = '/'  # Redirección después de login exitoso
