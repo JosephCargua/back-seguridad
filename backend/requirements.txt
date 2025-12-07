@@ -1,0 +1,32 @@
+# Django y extensiones principales
+Django>=6.0,<7.0
+djangorestframework>=3.14.0
+django-cors-headers>=4.0.0
+
+# Autenticación JWT
+djangorestframework-simplejwt>=5.2.0
+
+# Autenticación social (Microsoft OAuth)
+social-auth-app-django>=5.4.0
+
+# Manejo de PDFs
+PyPDF2>=3.0.0
+reportlab>=4.0.0
+
+# Generación de códigos QR
+qrcode[pil]>=7.4.0
+
+# Autenticación de dos factores (2FA)
+pyotp>=2.9.0
+
+# Utilidades
+Pillow>=10.0.0
+requests>=2.31.0
+
+# Servidor de producción
+gunicorn>=21.2.0
+
+# Extensiones de Django (para SSL en desarrollo)
+django-extensions>=3.2.0
+werkzeug>=2.3.0
+
